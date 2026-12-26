@@ -1,0 +1,146 @@
+<!doctype html><html lang="vi" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biology · Đo huyết áp bằng ống nghe</title>
+<style>
+*{box-sizing:border-box}body{background:#06141b;color:#edfffa;font:15px Arial;margin:0}main{max-width:1550px;margin:auto;padding:10px 18px}header,nav,footer,.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header img{width:39px}b{color:#70e2ba}h1{font-size:20px;margin:0 auto 0 10px}small{font-weight:400;color:#bee0d9;display:block;margin-top:3px;font-size:.88em}h1 small{display:inline;margin-left:10px}button,select{background:#112d36;border:1px solid #32505b;border-radius:8px;padding:8px 11px;font:bold 14px Arial;color:#f5fffb;cursor:pointer}button:hover{border-color:#7df4c4}.active{background:#76e3bb;color:#032e22}.active small{color:#115341}nav{margin:9px 0;align-items:stretch}nav button{flex:1;padding:7px 3px;white-space:nowrap}section{position:relative;background:#051714;border:1px solid #244b48;border-radius:16px;overflow:hidden;height:clamp(310px,calc(100dvh - 245px),800px)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}aside{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:29%;padding:15px 17px 12px;background:#07232de8;border:1px solid #7ecdb63d;border-radius:15px}#tag{color:#ffdb89;font-weight:bold;font-size:14px}h2{font-size:23px;color:#8cf1c8;margin:12px 0}h2 small{font-size:17px}p{line-height:1.4;margin:10px 0}p small{font-size:15px;color:#b7ded2;margin-top:9px}#badge{border-top:1px solid #31504c;padding-top:10px;font-size:15px;color:#ffd481;font-weight:bold}#hint{position:absolute;bottom:12px;left:16px;color:#aed0c6;font-size:13px;pointer-events:none}footer{margin-top:9px}input{flex:1;min-width:85px;accent-color:#78e5b8}#time{font-variant-numeric:tabular-nums}body.focus aside,body.focus #hint{display:none}.focus section{height:calc(100dvh - 225px)}@media(max-width:1120px){button,select{font-size:12px;padding:7px}h1{font-size:16px}aside{padding:10px}p,p small,#badge{font-size:13px}h2{font-size:18px}h2 small{font-size:15px}h1 small{display:block;margin-left:0}#hint{display:none}}
+@media(max-width:860px){main{padding:7px}nav button{flex:1 1 22%}section{height:auto}canvas{height:56vw;min-height:240px}aside{position:static;transform:none;width:100%;border:none}h2{margin:6px 0}p{margin:5px 0}header b{display:none}.focus canvas{height:100%}header img{width:32px}h1{font-size:15px}footer{font-size:12px}#langs{gap:2px}}
+details{font-size:12px;color:#a7c6cb;margin-top:4px}a{color:#7fffd4}.focus details{display:none}#hint{display:none}@media(max-width:860px){nav button{flex-basis:29%}canvas{height:57vw;min-height:210px}}canvas{cursor:default;touch-action:pan-y}#val{font-weight:bold;color:#ffd782;min-width:90px}#cap{color:#80f3ce;font-weight:bold}#pressure{accent-color:#ffc865}footer{gap:10px}#time{min-width:85px} @media(max-width:600px){footer{gap:4px}#val{min-width:60px}#cap{font-size:11px}#pressure{min-width:62px}canvas{min-height:175px}}</style>
+<main><header><img src="data:image/webp;base64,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" alt="DTV"><b>Biology</b><h1 id="title"></h1><div id="langs" class="row"></div><button id="sound"></button><button id="present"></button><button id="full">⛶</button></header><nav id="tabs"></nav>
+<section><canvas id="cv"></canvas><aside><div id="tag"></div><h2 id="name"></h2><p id="note"></p><div id="badge"></div></aside><div id="hint"></div></section><footer><label for="pressure" id="cap"></label><input type="range" min="0" max="150" step="1" id="pressure"><output id="val"></output><button id="auto"></button></footer>
+<footer><button class="active" id="play"></button><button id="again">↺</button><button id="step"></button><input type="range" min="0" max="56" step=".01" aria-label="Thời gian" id="seek"><span id="time"></span><select id="speed" aria-label="Tốc độ"></select></footer><details><summary>Ghi chú và nguồn · Notes &amp; source</summary><p>Chọn Bật tiếng rồi bấm Bơm hơi. Kéo thanh vàng để giữ một mức áp suất. Bấm Tự động để tiếp tục xả hơi. Mô hình dùng ví dụ 120/70 mmHg, nhịp tim 72 lần/phút, xả khoảng 2 mmHg/giây ở tốc độ 1×. Âm thanh tổng hợp và đồ thị chỉ để minh họa. Không dùng để đo hoặc chẩn đoán.</p><p>Enable sound and choose Inflate. Drag the gold slider to hold a pressure. Auto resumes deflation. Synthetic sounds and schematic flow for teaching only.</p><a href="https://pressbooks.library.torontomu.ca/assessmentnursingmain/chapter/manual-blood-pressure-measurement/">Manual Blood Pressure Measurement · Toronto Metropolitan University</a></details></main><script>const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),C=ctx,pi=Math.PI,tau=pi*2
+const tabs=['Inflate|Bơm hơi','Occlusion|Mạch bị ép kín','First sound|Tiếng đầu tiên','Pulsatile flow|Máu qua từng nhịp','Silence|Tiếng biến mất','Reading|Kết quả']
+const names=['Cuff pressure|Áp suất vòng bít','Above 120 mmHg|Trên 120 mmHg','Systolic pressure|Huyết áp tâm thu','Korotkoff sounds|Tiếng Korotkoff','Diastolic pressure|Huyết áp tâm trương','120 / 70 mmHg|Huyết áp minh họa']
+const notes=[
+'The upper arm cuff inflates and compresses the brachial artery. The dial shows cuff pressure. Listen during deflation.|Vòng bít ở cánh tay căng lên và ép động mạch cánh tay. Đồng hồ chỉ áp suất trong vòng bít. Ta nghe khi xả hơi.',
+'Cuff pressure exceeds peak arterial pressure. No blood crosses the compressed segment, so no sound is heard.|Áp suất vòng bít cao hơn áp suất lớn nhất trong động mạch. Máu không qua được đoạn bị ép. Chưa nghe thấy tiếng.',
+'As the cuff deflates, the artery starts to open briefly with each heartbeat. The first clear tapping sound marks systolic pressure.|Khi xả hơi, động mạch bắt đầu mở trong chốc lát theo nhịp tim. Tiếng gõ rõ đầu tiên ứng với huyết áp tâm thu.',
+'The artery opens and narrows with each beat. Blood passes intermittently, and rhythmic sounds are audible.|Động mạch mở rồi hẹp lại theo từng nhịp tim. Máu đi qua từng đợt và ta nghe được tiếng gõ nhịp nhàng.',
+'The artery stays open throughout the heartbeat. The disappearance of sounds marks diastolic pressure in this example.|Động mạch đã mở suốt chu kì tim. Trong ví dụ này, mức áp suất khi tiếng gõ biến mất là huyết áp tâm trương.',
+'Read the first sound above the point of silence. The gauge returns to zero after the cuff is emptied.|Ghi số đo khi nghe tiếng đầu tiên ở trên và số đo khi tiếng mất đi ở dưới. Sau khi xả hết hơi, kim đồng hồ trở về 0.']
+const badges=['Listen on deflation|Nghe khi xả hơi','No flow • No sound|Không có dòng máu qua chỗ ép','First sound • 120 mmHg|Tiếng đầu • 120 mmHg','70 < P < 120 mmHg','Sounds cease • 70 mmHg|Mất tiếng • 70 mmHg','Example only|Số liệu minh họa']
+const starts=[0,6,21,24,46,50,56],gold='#ffcf69',mint='#68eed2',ink='#061c2e',ice='#b0d8eb',rose='#ff8392'
+let t=0,mode=0,run=true,clock=0,manual=null,video=false,lang=0,present=false,labels=true,stop=false,w,h,sound=false,audio,prev=-1,last=0,dirty=true,dist=0
+function tr(s,inline=false){let [a,b]=s.split('|');return !b?a:lang===1?a:lang===2?b:inline?a+' · '+b:a+'<small>'+b+'</small>'}
+function row(id,arr,sel,fn){$(id).innerHTML=arr.map((s,j)=>'<button class="'+(sel===j?'active':'')+'">'+tr(s)+'</button>').join('');[...$(id).children].forEach((v,j)=>v.onclick=()=>fn(j))}
+function pAt(t){return t<6?t*25:t<50?162-2*t:Math.max(0,62*(1-(t-50)/4))}
+function pressure(){return manual??pAt(t)}
+function phase(){return ((clock-21)*1.2%1+1)%1}
+function aperture(p,f){
+ let a=.5+.5*Math.cos(tau*f)
+ if(p>120)return 0
+ if(p<=70)return .73+.27*a
+ return Math.min(1,Math.max(0,(70+50*a-p+3)/18))*(.54+.46*(120-p)/50)
+}
+function sync(){
+ let p=pressure()
+ mode=manual!==null?(p>120?1:p===120?2:p>70?3:4):starts.slice(1,6).filter(a=>t>=a).length
+ if(mode!==prev){prev=mode;ui()}dirty=true
+}
+function jump(i){manual=null;t=clock=starts[i];run=true;sync();ui();if(i===2)beat()}
+function ui(){
+ $('title').innerHTML=tr('Blood pressure|Đo huyết áp')
+ row('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()})
+ row('tabs',tabs,mode,jump)
+ $('name').innerHTML=tr(names[mode]);$('tag').textContent=(manual!==null?tr('Manual|Thủ công',true):'0'+(mode+1)+' / 06')+'  ·  '+tr(tabs[mode],true)
+ $('note').innerHTML=tr(manual!==null?(mode===2?'At the systolic threshold, the artery briefly opens. Follow the dial during deflation to find the first sound.|Ở ngưỡng tâm thu, động mạch chỉ mở rất ngắn. Hãy xả từ mức cao hơn để xác định tiếng đầu tiên.':mode===4?'At or below the lower threshold the artery stays open. The sounds disappear at 70 mmHg here.|Ở ngưỡng dưới hoặc thấp hơn, mạch luôn mở. Trong mô hình này, tiếng gõ mất ở 70 mmHg.':notes[mode]):notes[mode])
+ $('badge').innerHTML=tr(badges[mode])
+ for(let [id,en,vi] of [['sound',sound?'Sound on':'Enable sound',sound?'Đang bật tiếng':'Bật tiếng'],['present',present?'Study':'Present',present?'Học tập':'Trình chiếu'],['step','Pause each stage','Dừng từng cảnh'],['play',run?'Ⅱ Pause':'▶ Play',run?'Ⅱ Dừng':'▶ Phát'],['auto','Auto','Tự động'],['cap','Cuff pressure','Áp suất vòng bít']])$(id).textContent=lang===1?en:vi
+ for(let [id,v] of [['step',stop],['sound',sound],['auto',manual===null]])$(id).classList.toggle('active',v)
+ dirty=true
+}
+function beat(){
+ if(!sound||!audio||!run||pressure()>120||pressure()<=70||mode===0)return
+ let o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime
+ o.frequency.setValueAtTime(176,a);o.frequency.exponentialRampToValueAtTime(69,a+.113)
+ g.gain.setValueAtTime(.001,a);g.gain.exponentialRampToValueAtTime(.34,a+.006);g.gain.exponentialRampToValueAtTime(.001,a+.145);o.connect(g);g.connect(audio.destination);o.start(a);o.stop(a+.15)
+}
+function text(s,x,y,k,col='#fff',align='center'){ctx.fillStyle=col;ctx.font='bold '+k+'px Arial';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y)}
+function rect(x,y,w,h,r,c,edge){C.beginPath();C.roundRect(x,y,w,h,r);C.fillStyle=c;C.fill();if(edge){C.strokeStyle=edge;C.lineWidth=1.6;C.stroke()}}
+function paint(d,color,width){let a=new Path2D(d);if(width){C.lineWidth=width;C.lineCap=C.lineJoin='round';C.strokeStyle=color;C.stroke(a)}else{C.fillStyle=color;C.fill(a)}}
+function dot(x,y,r,c){C.beginPath();C.arc(x,y,r,0,tau);C.fillStyle=c;C.fill()}
+function grad(x,y,X,Y,...c){let g=C.createLinearGradient(x,y,X,Y);c.forEach((s,i)=>g.addColorStop(i/(c.length-1),s));return g}
+function title(s,x,y,k,c=ice){let [a,b]=s.split('|');if(lang||!b)text(tr(s),x,y,k,c);else{text(a,x,y-k*.53,k,c);text(b,x,y+k*.58,k*.92,'#d8e7f1')}}
+function draw(){
+ const p=pressure(),f=phase(),q=aperture(p,f), audible=mode!==0&&p<=120&&p>70, W=video||present||innerWidth<=860?w:w*.69,H=video?476:h,top=video?71:0
+ let z=Math.min(W/1020,H/460)
+ C.fillStyle='#081c2c';C.fillRect(0,0,w,h)
+ C.save();C.translate(W/2-510*z,top+H/2-230*z);C.scale(z,z)
+ const skin=grad(53,0,227,0,'#995137','#ecab7f','#ffcf9e','#d38b62')
+ paint('M83 0 Q52 46 68 108 L83 213 Q76 270 114 307 Q162 345 209 397 L250 369 Q226 321 176 264 Q160 242 181 199 L208 0Z',skin)
+ paint('M204 391 Q222 419 251 424 L303 439 Q316 438 307 429 L275 411 L323 425 Q336 421 325 411 L285 392 L319 400 Q328 396 318 387 L279 369 L296 361 Q304 351 291 349 L249 360 L229 353Z','#ecac7f')
+ paint('M140 1 Q116 96 136 224 Q125 253 185 311 L246 384','#ad3b38',12)
+ paint('M140 1 Q116 96 136 224 Q125 253 185 311 L246 384','#ff6960',5)
+ let bulge=p*.06
+ rect(51-bulge,66,166+2*bulge,130,14,grad(49,0,221,0,'#135560','#318785','#195761','#0b3941'),'#6dc4bb')
+ for(let j=0;j<11;j++)rect(58-bulge,77+j*10,151+2*bulge,2,1,'#fff2')
+ title('Cuff|Vòng bít',133,127,21,'#fff')
+ paint('M67 184 C5 210 21 276 41 297 M204 102 C274 96 236 22 340 42','#68c6b8',7)
+ C.save();C.translate(41,331);C.scale(mode===0?1-.23*Math.sin(pi*t)**2:1,1)
+ rect(-9,-46,18,27,5,'#b6cfd6');rect(-27,-32,54,85,27,grad(-27,0,27,0,'#163144','#507180','#102334'),'#80a7b5');C.restore()
+ title('Bulb|Bóng bóp',46,417,16)
+ paint('M144 240 C185 236 218 268 242 254 S277 208 321 254 C382 313 301 378 374 418','#08121d',12)
+ paint('M144 240 C185 236 218 268 242 254 S277 208 321 254 C382 313 301 378 374 418','#74acc4',6)
+ for(let [r,c] of [[26,'#214159'],[22,'#eef9ff'],[18,'#7297aa'],[11,audible&&f<.17?gold:'#223f53']])dot(144,240,r,c)
+ title('Stethoscope|Ống nghe',266,303,17)
+ let X=351,Y=128;dot(X,Y,115,'#5f8291');dot(X,Y,110,'#e3f2f2');dot(X,Y,104,'#0f2d3d')
+ function polar(v,r){let a=(135+v*1.5)*pi/180;return [X+r*Math.cos(a),Y+r*Math.sin(a)]}
+ for(let v=0;v<=180;v+=2){let c=v===120?gold:v===70?mint:ice;let [x,y]=polar(v,96),[xx,yy]=polar(v,v%10?91:84)
+ paint('M'+x+' '+y+' L'+xx+' '+yy,c,v%10?1:2.6)
+ if(v%30===0||v===70)text(v,...polar(v,68),15,c)}
+ let [px,py]=polar(p,81);paint('M351 128 L'+px+' '+py,'#ff826e',4);dot(X,Y,8,'#fac794')
+ text(+p.toFixed(1),351,175,28,'#fff');text('mmHg',351,200,15,ice)
+ title('Brachial artery|Động mạch cánh tay',745,39,23,mint)
+ rect(486,80,512,163,18,'#492537','#934255')
+ const mid=161
+ function radius(x){let edge=Math.max(0,Math.min(1,(182-Math.abs(x-742))/100));return 56*(1-edge*edge*(3-2*edge)*(1-q))}
+ function channel(d){C.beginPath();for(let j=0;j<=500;j+=2)C.lineTo(492+j,mid-radius(492+j)-d);for(let j=500;j>=0;j-=2)C.lineTo(492+j,mid+radius(492+j)+d);C.closePath()}
+ channel(10);C.fillStyle=grad(0,96,0,230,'#ffb599','#d86162','#ffb494');C.fill()
+ channel(0);C.fillStyle='#7b2334';C.fill();C.save();C.clip()
+ for(let j=0;j<22;j++){
+ let x=492+((j*500/22+dist)%500),y=mid+radius(x)*.44*(j%2?1:-1)
+ C.save();C.translate(x,y);C.rotate(.3*Math.sin(j));C.scale(1,Math.max(.25,radius(x)/56))
+ C.beginPath();C.ellipse(0,0,14,9,0,0,tau);C.fillStyle=grad(0,-8,0,9,'#ffac90','#ff464a','#bf142e');C.fill()
+ C.beginPath();C.ellipse(0,0,8,4,0,0,tau);C.fillStyle='#ba2935';C.fill();C.restore()}
+ C.restore()
+ for(let x of [687,742,797])for(let d of [-1,1]){let yy=mid+d*(radius(x)+14);if(p>15)paint('M'+x+' '+(yy+22*d)+'V'+yy+'m-5 '+(7*d)+'l5 '+(-7*d)+'l5 '+(7*d),gold,3)}
+ rect(488,259,509,91,13,'#0c3040')
+ title('Korotkoff sounds|Tiếng Korotkoff',592,301,17)
+ let wave=''
+ for(let i=0;i<280;i++){let ts=clock-(280-i)/110,ph=((ts-21)*1.2%1+1)%1
+ let a=(manual!==null?audible:ts>=21&&ts<46)?Math.exp(-ph*15)*Math.sin(ph*63)*39:0
+ wave+=(i?'L':'M')+(703+i)+' '+(305-a)}
+ paint(wave,audible?gold:mint,2.5)
+ let ok=manual===null,time1=ok?t>=21:p===120,time2=ok?t>=46:p===70
+ for(let j=0;j<2;j++){
+ let x=490+j*258,c=j?mint:gold;rect(x,365,248,78,13,'#102e40','#325366')
+ title(j?'Diastolic|Tâm trương':'Systolic|Tâm thu',x+71,404,17,c)
+ text((j?time2:time1)?(j?'70':'120'):'—',x+187,400,33,c);text('mmHg',x+188,428,13,ice)}
+ C.restore()
+}
+function resize(){if(video)return;w=cv.width=cv.clientWidth;h=cv.height=cv.clientHeight;dirty=true}
+new ResizeObserver(resize).observe(cv)
+function frame(ms){
+ if(video)return
+ let dt=Math.min(.1,(ms-last)/1000)*Number($('speed').value);last=ms
+ if(run){
+ let was=clock,pausing=false
+ if(manual===null){let end=starts[mode+1];t+=dt
+ if(stop&&t>=end&&end<56){t=end-.0001;pausing=true}
+ if(t>=56){t=56;pausing=true}
+ clock=t}else clock+=dt
+ sync()
+ if(Math.floor((was-21)*1.2)<Math.floor((clock-21)*1.2))beat()
+ dist+=dt*181*aperture(pressure(),phase())
+ if(pausing){run=false;ui()}}
+ if(dirty){draw();$('time').textContent=manual===null?t.toFixed(1)+' / 56 s':'—';$('seek').value=t;$('pressure').value=pressure();$('val').textContent=+pressure().toFixed(1)+' mmHg';dirty=false}
+ requestAnimationFrame(frame)}
+for(let j=1;j<=8;j++)$('speed').add(new Option(j/4+'×',j/4,j===4,j===4))
+$('again').onclick=()=>jump(0)
+$('auto').onclick=()=>{if(manual===null){jump(0);return}t=clock=manual>=62?(162-manual)/2:50+4*(62-manual)/62;manual=null;run=true;sync();ui();if(t===21)beat()}
+$('play').onclick=()=>{if(manual===null&&!run){if(t>=56)return jump(0);if(starts[mode+1]-t<.001)return jump(mode+1)}run=!run;ui()}
+$('seek').oninput=e=>{manual=null;run=false;clock=t=+e.target.value;sync();ui()}
+$('pressure').oninput=e=>{manual=+e.target.value;run=true;sync();ui()}
+$('sound').onclick=async()=>{if(!audio)audio=new AudioContext();await audio.resume();sound=!sound;ui()}
+$('step').onclick=()=>{stop=!stop;ui()}
+$('present').onclick=()=>{present=!present;document.body.classList.toggle('focus',present);ui()}
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>$('full').textContent='F11')
+resize();sync();requestAnimationFrame(frame)
+</script></html>
